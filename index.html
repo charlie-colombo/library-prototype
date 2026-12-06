@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Library Website</title>
+    <title>The Open Book</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="site-header">
         <nav class="navbar">
-            <a class="logo" href="#home">Library Prototype Website</a>   
+            <a class="logo" href="#home">
+                <span class="brand-mark">🕮</span>
+                <i>The Open Book</i>
+            </a>   
 
             <div class="desktop-menu">
                 <ul>
@@ -18,11 +21,11 @@
                     <li><a href="#gallery"> Gallery </a></li>
                     <li><a href="#location"> Find Us </a></li>
                 
-                    <div class="nav-actions">
-                        <li><a href="login.php" class="btn"> Login </a></li>
-                        <li><a href="register.php" class="btn"> Register </a></li>
+                    <li class="nav-actions">
+                        <a href="login.php" class="btn"> Login </a>
+                        <a href="register.php" class="btn"> Register </a>
                     
-                    </div>
+                    </li>
                 </ul>
             </div>
         </nav>
@@ -42,25 +45,30 @@
 </header>
     
     <main class="page-content" id="about">
-        <h1>Welcome to Our Library</h1>
-        <p><i>Welcome to The Open Shelf, a cozy little library for big adventures and curious minds. 
+        <h1>Welcome to Our Library: 
+            <a style="font-family: serif; text-decoration: none; color: #606c38;" href="#home">
+            <span class="brand-mark">🕮</span>
+            <i>The Open Book</i></a>
+        </h1>
+
+        <p><i>Welcome to The Open Book, a cozy little library for big adventures and curious minds. 
             Wander through shelves filled with mysteries, heartfelt stories, faraway worlds, and unexpected discoveries. 
             Find a new favorite, share a recommendation, or settle into a quiet corner and let the pages carry you somewhere wonderful. 
             There’s always room for one more reader.</i></p>
-            <h2>aaaaaaaaaaaaaaaaaWelcome to The Open Shelf, a cozy little library for big adventures and curious minds. 
-            Wander through shelves filled with mysteries, heartfelt stories, faraway worlds, and unexpected discoveries. 
-            Find a new favorite, share a recommendation, or settle into a quiet corner and let the pages carry you somewhere wonderful. 
-            There’s always room for one more reader.Welcome to The Open Shelf, a cozy little library for big adventures and curious minds. 
-            Wander through shelves filled with mysteries, heartfelt stories, faraway worlds, and unexpected discoveries. 
-            Find a new favorite, share a recommendation, or settle into a quiet corner and let the pages carry you somewhere wonderful. 
-            There’s always room for one more reader.Welcome to The Open Shelf, a cozy little library for big adventures and curious minds. 
-            Wander through shelves filled with mysteries, heartfelt stories, faraway worlds, and unexpected discoveries. 
-            Find a new favorite, share a recommendation, or settle into a quiet corner and let the pages carry you somewhere wonderful. 
-            There’s always room for one more reader.Welcome to The Open Shelf, a cozy little library for big adventures and curious minds. 
-            Wander through shelves filled with mysteries, heartfelt stories, faraway worlds, and unexpected discoveries. 
-            Find a new favorite, share a recommendation, or settle into a quiet corner and let the pages carry you somewhere wonderful. 
-            There’s always room for one more reader.</h2>
+
+            
     </main>
-    <script src="navigation.js" defer></script>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <a class="logo" href="#home">
+            <a style="font-family: serif; text-decoration: none; color: #606c38;" href="#home">
+            <span class="brand-mark">🕮</span>
+            <i>The Open Book</i></a>
+        </a>
+        <p>The Open Book, a cozy little library for big adventures and curious minds.</p>
+        <div class="footer-links"><a href="#about">Our story</a><a href="#gallery">Gallery</a><a href="mailto:hello@theopenbook.example">Email us</a></div>
+      </div>
+    </footer>
 </body>
 </html>
