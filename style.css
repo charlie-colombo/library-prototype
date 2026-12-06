@@ -71,12 +71,23 @@ ul {
     line-height: 1.6;
 }
 
+.menu-toggle { 
+    display: none; 
+    padding: 8px 12px; 
+    color: var(--ink); 
+    background: transparent; 
+    border: 1px solid #bdc5b5; 
+    border-radius: 4px; }
+
 @media (max-width: 800px) {
     .site-header {
         padding: 0.75rem;
     }
 
     .navbar {
+        position: relative;
+        top: 0;
+        overflow: hidden;
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
