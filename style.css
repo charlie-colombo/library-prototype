@@ -4,7 +4,19 @@
     border-bottom: 1px solid #dda15e;
 }
 
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #1e1e1e;
+    color: white;
+    background-color: #606c38;
+    border-bottom: 4px solid #bc6c25;
+}
+
 .logo {
+    font-size: 24px;
     text-decoration: none;
     font-family: serif;
     font-size: 2rem;
@@ -21,24 +33,10 @@ ul {
     align-items: center;
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
-    background-color: #606c38;
-    border-bottom: 4px solid #bc6c25;
-
-}
-
 .navbar a {
-    display: inline-block;
     text-decoration: none;
     color: #fefae0;
-    margin: 0 1rem;
     font-weight: bold;
-    list-style: none;
-
 }
 
 .navbar a:hover {
@@ -71,54 +69,48 @@ ul {
     line-height: 1.6;
 }
 
-.menu-toggle { 
-    display: none; 
-    padding: 8px 12px; 
-    color: var(--ink); 
-    background: transparent; 
-    border: 1px solid #bdc5b5; 
-    border-radius: 4px; }
+.desktop-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.mobile-menu {
+    display: none;
+}
+
 
 @media (max-width: 800px) {
-    .site-header {
-        padding: 0.75rem;
+    .desktop-menu {
+        display: none;
     }
 
-    .navbar {
+    .mobile-menu {
+        display: block;
         position: relative;
-        top: 0;
-        overflow: hidden;
+    }
+
+    .mobile-menu summary {
+        cursor: pointer;
+        list-style: none;
+        font-size: 25px;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-links {
+        position: absolute;
+        right: 0;
+        top: 45px;
+        display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: 0.75rem;
-        padding: 1rem;
-    }
-
-    .navbar .logo a {
-        font-size: clamp(1.4rem, 6vw, 2rem);
-    }
-
-    ul {
-        flex-wrap: wrap;
-        gap: 0.25rem;
-    }
-
-    .navbar a {
-        margin: 0;
-        padding: 0.5rem;
-    }
-
-    .nav-actions {
-        justify-content: flex-start;
-        gap: 0.5rem;
-    }
-
-    .page-content {
-        padding: 1.25rem;
-    }
-
-    .page-content h1 {
-        font-size: clamp(1.75rem, 7vw, 2.5rem);
+        gap: 20px;
+        background: #fefae0;
+        padding: 20px;
+        min-width: 150px;
+        border: 1px solid #bc6c25;
+        border-radius: 8px;
+        z-index: 10;
     }
 }

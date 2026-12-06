@@ -9,18 +9,36 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="navbar">
+        <nav class="navbar">
             <a class="logo" href="#home">Library Prototype Website</a>   
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#location">Find Us</a></li>
-            </ul>
-            <div class="nav-actions">
-                <a href="login.php" class="btn">Login</a>
-                <a href="register.php" class="btn">Register</a>
+
+            <div class="desktop-menu">
+                <ul>
+                    <li><a href="#about"> About </a></li>
+                    <li><a href="#gallery"> Gallery </a></li>
+                    <li><a href="#location"> Find Us </a></li>
+                
+                    <div class="nav-actions">
+                        <li><a href="login.php" class="btn"> Login </a></li>
+                        <li><a href="register.php" class="btn"> Register </a></li>
+                    
+                    </div>
+                </ul>
             </div>
-        </div>
+        </nav>
+
+        <details class="mobile-menu">
+            <summary class="hamburger">☰</summary>
+            <div class="mobile-links">
+                    <a href="#about">About</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#location">Find Us</a>
+                    <div class="nav-actions">
+                        <a href="login.php" class="btn"> Login </a>
+                        <a href="register.php" class="btn"> Register </a>
+                    </div>
+            </div>
+        </details>
 </header>
     
     <main class="page-content" id="about">
@@ -43,5 +61,6 @@
             Find a new favorite, share a recommendation, or settle into a quiet corner and let the pages carry you somewhere wonderful. 
             There’s always room for one more reader.</h2>
     </main>
+    <script src="navigation.js" defer></script>
 </body>
 </html>
