@@ -147,6 +147,7 @@ ul {
     border-radius: 8px; 
 }
 
+#map { height: 400px; border-radius: 8px; }
 
 /* Footer */
 .site-footer { 
