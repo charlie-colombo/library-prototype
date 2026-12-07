@@ -5,7 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>The Open Book</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="js/map.js"></script>
+
 </head>
 <body>
     <header class="site-header">
@@ -28,23 +37,24 @@
                     </li>
                 </ul>
             </div>
-        </nav>
-
-        <details class="mobile-menu">
-            <summary class="hamburger">☰</summary>
-            <div class="mobile-links">
-                    <a href="#about">About</a>
-                    <a href="#gallery">Gallery</a>
-                    <a href="#location">Find Us</a>
-                    <div class="nav-actions">
-                        <a href="login.php" class="btn"> Login </a>
-                        <a href="register.php" class="btn"> Register </a>
+            
+            <details class="mobile-menu">
+                <summary class="hamburger">☰</summary>
+                    <div class="mobile-links">
+                            <a href="#about">About</a>
+                            <a href="#gallery">Gallery</a>
+                            <a href="#location">Find Us</a>
+                            <div class="nav-actions">
+                                <a href="login.php" class="btn"> Login </a>
+                                <a href="register.php" class="btn"> Register </a>
+                            </div>
                     </div>
-            </div>
-        </details>
-</header>
+            </details>
+        </nav> 
+    </header>
     
     <main class="page-content" id="about">
+        
         <h1>Welcome to Our Library: 
             <a style="font-family: serif; text-decoration: none; color: #606c38;" href="#home">
             <span class="brand-mark">🕮</span>
@@ -56,7 +66,54 @@
             Find a new favorite, share a recommendation, or settle into a quiet corner and let the pages carry you somewhere wonderful. 
             There’s always room for one more reader.</i></p>
 
-            
+        <section id="info" class="page-content">
+            <h2>Hours & Contact</h2>
+            <table class="hours-table">
+                <caption>Opening hours</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Mon-Fri</th>
+                        <td>09:00-20:00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Saturday</th>
+                        <td>10:00-16:00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Sunday</th>
+                        <td>Closed</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <address>
+                Example Street, Test City<br>
+                <a href="tel:+30...">210 000 0000</a><br>
+                <a href="mailto:hello@theopenbook.example">hello@theopenbook.example</a>
+            </address>
+        </section>
+
+        <section id="gallery" class="page-content">
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <img src="../images/trnava-university-sd8uJsf4XM4-unsplash.jpg" alt="Library interior with shelves and reading area">
+                <img src="../images/clay-banks-rHXzQwROsOc-unsplash.jpg" alt="Cozy reading nook with armchair and lamp">
+                <img src="../images/luisa-brimble-VfHoMBagDPc-unsplash.jpg" alt="Children's section with colorful books">
+                <img src="../images/marilyn-tran-gNFzx9S4s-k-unsplash.jpg" alt="Exterior of the library building with welcoming entrance">
+            </div>
+        </section>
+        
+        <section id="location" class="page-content">
+            <h2>Find Us</h2>
+            <div id="map"></div>
+        </section>
+
     </main>
 
     <footer class="site-footer">
