@@ -15,6 +15,10 @@ html {
     scroll-margin-top: 2rem;
 }
 
+main.page-content { 
+    max-width: 1000px; 
+    margin: 2rem auto; }
+
 body {
     margin: 0;
     padding: 0;
@@ -25,7 +29,6 @@ body {
 
 .site-header {
     background-color: var(--background-color);
-    margin: -10px;
     padding: 1rem 2rem;
     border-bottom: 1px solid var(--secondary-color);
 }
@@ -75,6 +78,7 @@ ul {
     font-family: Arial, sans-serif;
     flex-wrap: wrap;
     align-items: center;
+    color: var(--text-color);
     background-color: var(--secondary-color);
     padding: 1rem 1rem;
     margin: 0.5rem;
@@ -154,23 +158,34 @@ ul {
     padding: 20px;
     color: var(--text-color); 
     background: var(--primary-color); 
-    font-size: 11px; }
+    font-size: 0.9rem; 
+}
 
 .footer-wrap { 
     display: flex; 
-    align-items: center;}
+    align-items: center;
+}
 
 .site-footer .brand { 
     color: var(--background-color); 
 }
 
 .site-footer .brand-mark { 
-    color: var(--background-color); 
+    color: var(--secondary-color); 
     border-color: var(--background-color); 
+}
+
+.site-footer .logo { 
+    font-size: 1.5rem; 
+    text-decoration: none; 
+    font-family: serif; 
+    font-weight: bold; 
+    color: var(--primary-color); 
 }
 .footer-links { 
     display: flex; 
     gap: 20px; 
+    text-align: right;
 }
 
 .footer-links a:hover, .site-nav a:hover { 
@@ -192,6 +207,8 @@ ul {
         cursor: pointer;
         list-style: none;
         font-size: 25px;
+        color: var(--background-color); 
+        padding: 0.5rem;
     }
 
     .mobile-menu summary::-webkit-details-marker {
@@ -212,4 +229,10 @@ ul {
         border-radius: 8px;
         z-index: 10;
     }
+}
+
+@media (max-width: 1040px) { 
+    main.page-content { 
+        margin-inline: 1rem; 
+    } 
 }
