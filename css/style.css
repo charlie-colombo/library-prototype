@@ -195,12 +195,13 @@ ul {
 /* Login Page */
 
 .auth-page {
-    min-height: 80vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 2rem;
     box-sizing: border-box;
+    background-color: var(--background-color);
 }
 
 .auth-card {
@@ -208,22 +209,37 @@ ul {
     max-width: 420px;
     padding: 2rem;
     box-sizing: border-box;
-    background-color: white;
+    background-color: var(--background-color);
     border: 1px solid var(--accent-color);
     border-radius: 12px;
     text-align: center;
+    box-shadow: 0 8px 24px rgba(40, 54, 24, 0.15);
 }
 
 .auth-card h1 {
     color: var(--primary-color);
 }
 
+.auth-card a {
+    color: var(--primary-color);
+}
+
+.auth-card a:hover {
+    color: var(--accent-color);
+}
+
 .form-group {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
-    text-align: left;
+    text-align: center;
+}
+
+.form-group label, .form-group input {
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .form-group input {
@@ -233,6 +249,13 @@ ul {
     border: 1px solid var(--secondary-color);
     border-radius: 6px;
     font-size: 1rem;
+    color: var(--text-color);
+    background-color: #fff;
+}
+
+.form-group input:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }
 
 .auth-button {
@@ -251,6 +274,7 @@ ul {
 }
 
 /* Responsive design */
+
 @media (max-width: 800px) {
     .desktop-menu {
         display: none;
