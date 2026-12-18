@@ -1,7 +1,7 @@
-CREATE DATABASE IF NOT EXISTS library_db;
+CREATE DATABASE library_db;
 USE library_db;
 
-CREATE TABLE IF NOT EXISTS roles (
+CREATE TABLE roles (
     role_id INT PRIMARY KEY AUTO_INCREMENT,
     role_name VARCHAR(30) NOT NULL UNIQUE
 );
@@ -10,7 +10,7 @@ INSERT INTO roles (role_name) VALUES
 ('member'),
 ('librarian');
 
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE users (
     user_id INT PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
@@ -20,18 +20,18 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS books (
+CREATE TABLE books (
     book_id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL,
     author VARCHAR(255) NOT NULL,
-    isbn VARCHAR(20) UNIQUE,
+    isbn VARCHAR(20),
     publisher VARCHAR(255),
     published_year YEAR,
     genre VARCHAR(100),
     added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS reservations (
+CREATE TABLE reservations (
     reservation_id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
     book_id INT NOT NULL,
@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS reservations (
     FOREIGN KEY (book_id) REFERENCES books(book_id)
 );
 
-CREATE TABLE IF NOT EXISTS loans (
+CREATE TABLE loans (
     loan_id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
     book_id INT NOT NULL,

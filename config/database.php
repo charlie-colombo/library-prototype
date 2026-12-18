@@ -1,6 +1,6 @@
 <?php
 
-/* Creates a connection to the MySQL database. @return PDO Database connection */
+/* Creates a connection to the MySQL database. Returns a PDO Database connection */
 
 function getDatabaseConnection(): PDO
 {
