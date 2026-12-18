@@ -21,7 +21,7 @@
 
             <p>Register for your library account.</p>
 
-            <form method="POST">
+            <form method="POST" action="register-process.php">
 
                 <div class="form-group">
                     <label for="username">Username</label>
