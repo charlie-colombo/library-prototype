@@ -19,8 +19,7 @@ const registrationCodeError = document.getElementById(
 
 // Listen for form submission
 registerForm.addEventListener("submit", function (event) {
-  // Prevent the form from being submitted immediately
-  event.preventDefault();
+  let isValid = true;
 
   // Clear previous error messages
   usernameError.textContent = "";
@@ -35,14 +34,16 @@ registerForm.addEventListener("submit", function (event) {
   // Check whether the username is empty
   if (usernameValue === "") {
     usernameError.textContent = "Username is required.";
+    isValid = false;
   }
 
   // Get the email and remove unnecessary spaces
-  const emailValue = email.value.trim();
+  email.value = email.value.trim();
 
   // Check whether the email has a valid format
   if (!email.checkValidity()) {
     emailError.textContent = "Please enter a valid email address.";
+    isValid = false;
   }
 
   // Get the password value
@@ -51,11 +52,13 @@ registerForm.addEventListener("submit", function (event) {
   // Check whether the password is empty or contains only spaces
   if (passwordValue.trim() === "") {
     passwordError.textContent = "Password is required.";
+    isValid = false;
   }
 
   // Check whether an account type has been selected
   if (role.value === "") {
     roleError.textContent = "Please select an account type.";
+    isValid = false;
   }
 
   // Get the registration code and remove unnecessary spaces
@@ -64,19 +67,26 @@ registerForm.addEventListener("submit", function (event) {
   // Check whether the registration code is empty
   if (registrationCodeValue === "") {
     registrationCodeError.textContent = "Registration code is required.";
+    isValid = false;
   }
 
   // Check whether the registration code matches the selected role
   if (registrationCodeValue !== "") {
-    if (role.value === "member" && !registrationCodeValue === "MEMB2026") {
+    if (role.value === "member" && registrationCodeValue !== "MEMB2026") {
       registrationCodeError.textContent =
         "Members must use the code given by the library.";
+      isValid = false;
     } else if (
       role.value === "librarian" &&
-      !registrationCodeValue === "LIBR2026"
+      registrationCodeValue !== "LIBR2026"
     ) {
       registrationCodeError.textContent =
         "Librarians must use the code given by the library.";
+      isValid = false;
     }
+  }
+
+  if (!isValid) {
+    event.preventDefault(); // Prevent form submission if validation fails
   }
 });
