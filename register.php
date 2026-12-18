@@ -21,7 +21,7 @@
 
             <p>Register for your library account.</p>
 
-            <form id="register-form" method="POST" action="register-process.php">
+            <form id="register-form" method="POST" action="register-process.php" novalidate>
 
                 <div class="form-group">
                     <label for="username">Username</label>
@@ -80,6 +80,7 @@
                         id="registration_code"
                         name="registration_code"
                         placeholder="Enter your registration code"
+                        autocomplete="off"
                         required>
 
                     <small class="error-message" id="registration_code-error"></small>

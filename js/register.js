@@ -45,20 +45,17 @@ registerForm.addEventListener("submit", function (event) {
     emailError.textContent = "Please enter a valid email address.";
   }
 
-  // Get the password and remove unnecessary spaces
-  const passwordValue = password.value.trim();
+  // Get the password value
+  const passwordValue = password.value;
 
-  // Check whether the password is empty
-  if (passwordValue === "") {
+  // Check whether the password is empty or contains only spaces
+  if (passwordValue.trim() === "") {
     passwordError.textContent = "Password is required.";
   }
 
-  // Get the role and remove unnecessary spaces
-  const roleValue = role.value.trim();
-
-  // Check whether the role is empty
-  if (roleValue === "") {
-    roleError.textContent = "Role is required.";
+  // Check whether an account type has been selected
+  if (role.value === "") {
+    roleError.textContent = "Please select an account type.";
   }
 
   // Get the registration code and remove unnecessary spaces
@@ -67,5 +64,19 @@ registerForm.addEventListener("submit", function (event) {
   // Check whether the registration code is empty
   if (registrationCodeValue === "") {
     registrationCodeError.textContent = "Registration code is required.";
+  }
+
+  // Check whether the registration code matches the selected role
+  if (registrationCodeValue !== "") {
+    if (role.value === "member" && !registrationCodeValue === "MEMB2026") {
+      registrationCodeError.textContent =
+        "Members must use the code given by the library.";
+    } else if (
+      role.value === "librarian" &&
+      !registrationCodeValue === "LIBR2026"
+    ) {
+      registrationCodeError.textContent =
+        "Librarians must use the code given by the library.";
+    }
   }
 });
