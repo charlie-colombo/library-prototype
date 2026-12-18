@@ -19,7 +19,7 @@
 <body>
 
     <!-- Header with navigation -->
-    <header class="site-header">
+    <header class="site-header" id="home">
         <nav class="navbar">
             <a class="logo" href="#home">
                 <span class="brand-mark">🕮</span>
@@ -126,15 +126,18 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-      <div class="container footer-wrap">
-        <div class="logo" href="#home">
-            <a href="#home">
-            <span class="brand-mark">🕮</span>
-            <i>The Open Book</i></a>
-            </div>
-        <p>The Open Book, a cozy little library for big adventures and curious minds.</p>
-        <div class="footer-links"><a href="#about">Our story</a><a href="#gallery">Gallery</a><a href="mailto:hello@theopenbook.example">Email us</a></div>
-      </div>
+        <div class="footer-wrap">
+            <a class="logo" href="#home">
+                <span class="brand-mark">🕮</span>
+                <i>The Open Book</i>
+            </a>
+            <p>The Open Book, a cozy little library for big adventures and curious minds.</p>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="#about">About Us</a>
+                <a href="#gallery">Gallery</a>
+                <a href="mailto:hello@theopenbook.example">Email us</a>
+            </nav>
+        </div>
     </footer>
 </body>
 </html>
