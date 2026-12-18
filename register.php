@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,6 +8,7 @@
     <title>Register | The Open Book</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/register.js" defer></script>
 </head>
 
 <body>
@@ -21,7 +21,7 @@
 
             <p>Register for your library account.</p>
 
-            <form method="POST" action="register-process.php">
+            <form id="register-form" method="POST" action="register-process.php">
 
                 <div class="form-group">
                     <label for="username">Username</label>
@@ -31,8 +31,9 @@
                         name="username"
                         placeholder="Choose a username"
                         autocomplete="username"
-                        required
-                    >
+                        required>
+
+                    <small class="error-message" id="username-error"></small>
                 </div>
 
                 <div class="form-group">
@@ -43,8 +44,9 @@
                         name="email"
                         placeholder="Enter your email"
                         autocomplete="email"
-                        required
-                    >
+                        required>
+
+                    <small class="error-message" id="email-error"></small>
                 </div>
 
                 <div class="form-group">
@@ -55,8 +57,9 @@
                         name="password"
                         placeholder="Create a password"
                         autocomplete="new-password"
-                        required
-                    >
+                        required>
+
+                    <small class="error-message" id="password-error"></small>
                 </div>
 
                 <div class="form-group">
@@ -66,6 +69,8 @@
                         <option value="member">Member</option>
                         <option value="librarian">Librarian</option>
                     </select>
+
+                    <small class="error-message" id="role-error"></small>
                 </div>
 
                 <div class="form-group">
@@ -75,8 +80,9 @@
                         id="registration_code"
                         name="registration_code"
                         placeholder="Enter your registration code"
-                        required
-                    >
+                        required>
+
+                    <small class="error-message" id="registration_code-error"></small>
                 </div>
 
                 <button type="submit" class="auth-button">
@@ -97,4 +103,5 @@
     </main>
 
 </body>
+
 </html>
