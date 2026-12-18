@@ -64,7 +64,6 @@ try {
     }
 
     exit("Registration failed.");
-
 } catch (PDOException $e) {
 
     if ($e->getCode() === "23000") {

@@ -8,6 +8,7 @@
     <title>Login | The Open Book</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/login.js" defer></script>
 </head>
 
 <body>
@@ -20,7 +21,7 @@
 
             <p>Login to your library account.</p>
 
-            <form action="login-process.php" method="POST">
+            <form id="login-form" action="login-process.php" method="POST" novalidate>
 
                 <div class="form-group">
                     <label for="email">Email</label>
@@ -31,8 +32,8 @@
                         name="email"
                         placeholder="Enter your email"
                         autocomplete="email"
-                        required
-                    >
+                        required>
+                    <small id="email-error" class="error-message"></small>
                 </div>
 
                 <div class="form-group">
@@ -44,8 +45,8 @@
                         name="password"
                         placeholder="Enter your password"
                         autocomplete="current-password"
-                        required
-                    >
+                        required>
+                    <small id="password-error" class="error-message"></small>
                 </div>
 
                 <button type="submit" class="auth-button">
@@ -66,4 +67,5 @@
     </main>
 
 </body>
+
 </html>
