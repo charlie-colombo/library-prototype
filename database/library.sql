@@ -1,5 +1,6 @@
-CREATE DATABASE library_db;
+CREATE DATABASE IF NOT EXISTS library_db;
 USE library_db;
+DROP TABLE IF EXISTS roles, users, books, reservations, loans;
 
 CREATE TABLE roles (
     role_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -36,7 +37,7 @@ CREATE TABLE reservations (
     user_id INT NOT NULL,
     book_id INT NOT NULL,
     reservation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    status enum('pending', 'approved', 'declined') DEFAULT 'pending',
+    status enum('pending', 'approved', 'declined', 'cancelled', 'fulfilled') DEFAULT 'pending',
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (book_id) REFERENCES books(book_id)
 );
@@ -46,8 +47,8 @@ CREATE TABLE loans (
     user_id INT NOT NULL,
     book_id INT NOT NULL,
     loan_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    due_date TIMESTAMP NOT NULL,
-    return_date TIMESTAMP NULL,
+    due_date DATETIME NOT NULL,
+    return_date DATETIME NULL,
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (book_id) REFERENCES books(book_id)
 );

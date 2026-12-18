@@ -16,7 +16,7 @@ class User
         string $roleName
     ): bool {
 
-        $roleQuery = $this->db->prepare("SELECT role_id FROM roles WHERE name = :role");
+        $roleQuery = $this->db->prepare("SELECT role_id FROM roles WHERE role_name = :role");
 
         $roleQuery->execute([':role' => $roleName]);
 
