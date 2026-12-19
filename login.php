@@ -1,4 +1,4 @@
-<!-- Login form and authentication feedback. -->
+// Login form and authentication feedback.
 <!DOCTYPE html>
 <html lang="en">
 

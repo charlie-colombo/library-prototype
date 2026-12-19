@@ -6,7 +6,6 @@
 $messages = [
     "fields"  => "Please fill in all fields.",
     "email"   => "Please enter a valid email address.",
-    "password" => "Password must be at least 8 characters.",
     "length"  => "Username or email is too long.",
     "role"    => "Invalid account type.",
     "code"    => "Incorrect registration code.",
@@ -78,7 +77,7 @@ $error = $messages[$_GET["error"] ?? ""] ?? "";
                         type="password"
                         id="password"
                         name="password"
-                        placeholder="At least 8 characters"
+                        placeholder="Create a password"
                         autocomplete="new-password"
                         required>
 

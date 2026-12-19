@@ -38,11 +38,6 @@ if (strlen($username) > 50 || strlen($email) > 100) {
     exit;
 }
 
-if (strlen($password) < 8) {
-    header("Location: register.php?error=password");
-    exit;
-}
-
 $validCodes = [
     "member" => "MEMB2026",
     "librarian" => "LIBR2026"
