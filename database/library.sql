@@ -1,6 +1,6 @@
 CREATE DATABASE IF NOT EXISTS library_db;
 USE library_db;
-DROP TABLE IF EXISTS roles, users, books, reservations, loans;
+DROP TABLE IF EXISTS loans, reservations, books, users, roles;
 
 CREATE TABLE roles (
     role_id INT PRIMARY KEY AUTO_INCREMENT,

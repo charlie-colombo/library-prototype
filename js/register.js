@@ -70,22 +70,6 @@ registerForm.addEventListener("submit", function (event) {
     isValid = false;
   }
 
-  // Check whether the registration code matches the selected role
-  if (registrationCodeValue !== "") {
-    if (role.value === "member" && registrationCodeValue !== "MEMB2026") {
-      registrationCodeError.textContent =
-        "Members must use the code given by the library.";
-      isValid = false;
-    } else if (
-      role.value === "librarian" &&
-      registrationCodeValue !== "LIBR2026"
-    ) {
-      registrationCodeError.textContent =
-        "Librarians must use the code given by the library.";
-      isValid = false;
-    }
-  }
-
   if (!isValid) {
     event.preventDefault(); // Prevent form submission if validation fails
   }
