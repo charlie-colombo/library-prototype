@@ -10,13 +10,13 @@ and the skeleton of the dashboard with role-based access control.
 
 ## Setup
 
-1. Copy the project folder into `C:\xampp\htdocs\` (for example `library-prototype`).
+1. Copy the project folder into `C:\xampp\htdocs\` (for example `prototype`).
 2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 3. Open `http://localhost/phpmyadmin`, go to **Import**, and import
    `database/library.sql`. It creates the `library_db` database and all tables.
 4. The database settings are in `config/database.php`
    (host `localhost`, user `root`, empty password, database `library_db`).
-5. Open `http://localhost/library-prototype/`.
+5. Open `http://localhost/prototype/`.
 
 ## Registration codes
 

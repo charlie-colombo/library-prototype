@@ -1,9 +1,11 @@
 <?php
+
 /**
  * Validates login submissions and starts authenticated sessions.
  */
 // Include the database connection
 require_once "config/database.php";
+require_once "classes/user.php";
 
 // Only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -27,23 +29,10 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 try {
 
-    // Connect to the database
+    // Connect to the database and look the user up through the User class
     $pdo = getDatabaseConnection();
-
-    // Prepare the SQL query
-    $query = $pdo->prepare(
-        "SELECT user_id, username, email, password_hash, role_id
-         FROM users
-         WHERE email = :email"
-    );
-
-    // Execute the query
-    $query->execute([
-        ":email" => $email
-    ]);
-
-    // Retrieve the matching user
-    $user = $query->fetch();
+    $userModel = new User($pdo);
+    $user = $userModel->findByEmail($email);
 
     // Check whether the user exists and the password is correct
     if (!$user || !password_verify($password, $user["password_hash"])) {
