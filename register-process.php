@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * Validates registration submissions and creates library accounts.
+ */
 require_once "config/database.php";
 require_once "classes/user.php";
 
@@ -21,15 +23,18 @@ if (
     $role === "" ||
     $registrationCode === ""
 ) {
-    exit("Please fill in all fields.");
+    header("Location: register.php?error=fields");
+    exit;
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    exit("Please enter a valid email address.");
+    header("Location: register.php?error=email");
+    exit;
 }
 
 if (strlen($username) > 50 || strlen($email) > 100) {
-    exit("Username or email is too long.");
+    header("Location: register.php?error=length");
+    exit;
 }
 
 $validCodes = [
@@ -38,11 +43,13 @@ $validCodes = [
 ];
 
 if (!array_key_exists($role, $validCodes)) {
-    exit("Invalid account type.");
+    header("Location: register.php?error=role");
+    exit;
 }
 
 if (!hash_equals($validCodes[$role], $registrationCode)) {
-    exit("Incorrect registration code.");
+    header("Location: register.php?error=code");
+    exit;
 }
 
 try {
@@ -67,10 +74,12 @@ try {
 } catch (PDOException $e) {
 
     if ($e->getCode() === "23000") {
-        exit("Username or email already exists.");
+        header("Location: register.php?error=exists");
+        exit;
     }
 
     error_log($e->getMessage());
 
-    exit("Something went wrong. Please try again.");
+    header("Location: register.php?error=failed");
+    exit;
 }

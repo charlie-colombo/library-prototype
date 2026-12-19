@@ -1,3 +1,20 @@
+<?php
+/**
+ * Displays the account registration form and validation feedback.
+ */
+$messages = [
+    "fields"  => "Please fill in all fields.",
+    "email"   => "Please enter a valid email address.",
+    "length"  => "Username or email is too long.",
+    "role"    => "Invalid account type.",
+    "code"    => "Incorrect registration code.",
+    "exists"  => "That username or email is already registered.",
+    "failed"  => "Something went wrong. Please try again.",
+];
+
+$error = $messages[$_GET["error"] ?? ""] ?? "";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,6 +37,10 @@
             <h1>Create Account</h1>
 
             <p>Register for your library account.</p>
+
+            <?php if ($error !== ""): ?>
+                <p class="form-message error"><?= htmlspecialchars($error) ?></p>
+            <?php endif; ?>
 
             <form id="register-form" method="POST" action="register-process.php" novalidate>
 

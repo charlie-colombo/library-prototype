@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * Ends the current session and returns the user to the homepage.
+ */
 // Start or resume the current session
 session_start();
 

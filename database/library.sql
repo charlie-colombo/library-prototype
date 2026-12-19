@@ -1,3 +1,4 @@
+-- Defines the library database, user roles, books, reservations and loans.
 CREATE DATABASE IF NOT EXISTS library_db;
 USE library_db;
 DROP TABLE IF EXISTS loans, reservations, books, users, roles;

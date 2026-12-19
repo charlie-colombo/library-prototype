@@ -1,3 +1,4 @@
+<!-- Login form and authentication feedback. -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,6 +21,14 @@
             <h1>Welcome Back</h1>
 
             <p>Login to your library account.</p>
+
+            <?php if (($_GET["error"] ?? "") === "invalid"): ?>
+                <p class="form-message error">Incorrect email or password.</p>
+            <?php endif; ?>
+
+            <?php if (isset($_GET["registered"])): ?>
+                <p class="form-message success">Account created. You can log in now.</p>
+            <?php endif; ?>
 
             <form id="login-form" action="login-process.php" method="POST" novalidate>
 

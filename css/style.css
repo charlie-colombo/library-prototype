@@ -1,3 +1,4 @@
+/** Styles for the Municipal Library pages and responsive layouts. */
 /* Color Palette */
 :root {
   --primary-color: #606c38;
@@ -7,6 +8,7 @@
   --text-color: #283618;
 }
 
+/* Base */
 html {
   scroll-behavior: smooth;
 }
@@ -28,6 +30,7 @@ body {
   color: var(--text-color);
 }
 
+/* Header and Navigation */
 .site-header {
   background-color: var(--background-color);
   padding: 1rem 2rem;
@@ -87,7 +90,7 @@ ul {
   border-radius: 8px;
 }
 
-/* Responsive design */
+/* Menu Layout */
 .desktop-menu {
   display: flex;
   gap: 30px;
@@ -108,6 +111,7 @@ ul {
   box-shadow: 0 8px 24px rgba(40, 54, 24, 0.15);
 }
 
+/* Hours and Contact */
 #info a {
   color: var(--primary-color);
 }
@@ -152,6 +156,7 @@ ul {
   border-bottom: 0;
 }
 
+/* Gallery */
 .gallery-grid {
   display: grid;
   gap: 1rem;
@@ -234,7 +239,7 @@ ul {
   text-decoration: underline;
 }
 
-/* Error Message Styling */
+/* Error Messages */
 .error-message {
   display: block;
   color: #bc6c25;
@@ -242,7 +247,7 @@ ul {
   margin-top: 5px;
 }
 
-/* Login Page */
+/* Login/Register Page */
 
 .auth-page {
   min-height: 100vh;
@@ -324,6 +329,21 @@ ul {
 
 .auth-button:hover {
   background-color: var(--accent-color);
+}
+
+/* Error Messages for login & register*/
+.form-message {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.form-message.error {
+  background: #f8d7da;
+  color: #58151c;
+}
+.form-message.success {
+  background: #d1e7dd;
+  color: #0f5132;
 }
 
 /* Responsive design */

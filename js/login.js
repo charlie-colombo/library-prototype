@@ -1,3 +1,4 @@
+/** Validates login form fields before submission. */
 // Get the login form
 const loginForm = document.getElementById("login-form");
 

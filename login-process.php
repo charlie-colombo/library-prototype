@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * Validates login submissions and starts authenticated sessions.
+ */
 // Include the database connection
 require_once "config/database.php";
 
@@ -45,11 +47,15 @@ try {
 
     // Check whether the user exists and the password is correct
     if (!$user || !password_verify($password, $user["password_hash"])) {
-        exit("Incorrect email or password.");
+        header("Location: login.php?error=invalid");
+        exit;
     }
 
     // Start the session
     session_start();
+
+    // Regenerate the session ID to prevent session fixation attacks
+    session_regenerate_id(true);
 
     // Store user information in the session
     $_SESSION["user_id"] = $user["user_id"];

@@ -1,3 +1,4 @@
+/** Validates registration form fields before submission. */
 // Get the registration form
 const registerForm = document.getElementById("register-form");
 

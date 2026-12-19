@@ -1,14 +1,17 @@
 <?php
 
+/** Handles library user account operations. */
 class User
 {
     private PDO $db;
 
+    /** Creates a user service using the given database connection. */
     public function __construct(PDO $db)
     {
         $this->db = $db;
     }
 
+    /** Registers an account with the selected library role. */
     public function register(
         string $username,
         string $email,

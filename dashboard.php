@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * Shows the dashboard available to the authenticated user.
+ */
 // Start the session
 session_start();
 
