@@ -31,19 +31,58 @@ $roleId = (int) $_SESSION["role_id"];
 
             <?php if ($roleId === 1): ?>
 
+                <!-- Member Dashboard -->
+
                 <h2>Member Dashboard</h2>
 
                 <p>Welcome to your library account.</p>
 
-                <p>You can browse books and manage your reservations.</p>
+                <nav>
+                    <ul>
+                        <li>
+                            <a href="pages/member.php">Member Area</a>
+                        </li>
 
+                        <li>
+                            <a href="pages/browse-books.php">Browse Books</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/my-reservations.php">My Reservations</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/my-loans.php">My Loans</a>
+                        </li>
+                    </ul>
+                </nav>
             <?php elseif ($roleId === 2): ?>
+
+                <!-- Librarian Dashboard -->
 
                 <h2>Librarian Dashboard</h2>
 
                 <p>Welcome to the library management system.</p>
 
-                <p>You can manage books, reservations and loans.</p>
+                <nav>
+                    <ul>
+                        <li>
+                            <a href="pages/librarian.php">Librarian Area</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/manage-books.php">Manage Books</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/manage-reservations.php">Manage Reservations</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/manage-loans.php">Manage Loans</a>
+                        </li>
+                    </ul>
+                </nav>
 
             <?php else: ?>
 

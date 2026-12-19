@@ -1,7 +1,7 @@
 <?php
 
 // Include authentication functions
-require_once "config/auth.php";
+require_once "../config/auth.php";
 
 requireRole(2); // Only allow librarians to access this page
 
@@ -15,7 +15,7 @@ requireRole(2); // Only allow librarians to access this page
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Librarian | Municipal Library</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
@@ -30,7 +30,7 @@ requireRole(2); // Only allow librarians to access this page
 
             <p>Here you will eventually manage books, reservations and loans.</p>
 
-            <a href="dashboard.php">Back to Dashboard</a>
+            <a href="../dashboard.php">Back to Dashboard</a>
 
         </div>
 
