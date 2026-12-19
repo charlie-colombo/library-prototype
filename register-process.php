@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Validates registration submissions and creates library accounts.
  */
@@ -34,6 +35,11 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 if (strlen($username) > 50 || strlen($email) > 100) {
     header("Location: register.php?error=length");
+    exit;
+}
+
+if (strlen($password) < 8) {
+    header("Location: register.php?error=password");
     exit;
 }
 

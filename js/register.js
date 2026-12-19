@@ -50,9 +50,9 @@ registerForm.addEventListener("submit", function (event) {
   // Get the password value
   const passwordValue = password.value;
 
-  // Check whether the password is empty or contains only spaces
-  if (passwordValue.trim() === "") {
-    passwordError.textContent = "Password is required.";
+  // Check whether the password is at least 8 characters long
+  if (passwordValue.length < 8) {
+    passwordError.textContent = "Password must be at least 8 characters.";
     isValid = false;
   }
 
