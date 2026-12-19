@@ -1,18 +1,9 @@
 <?php
 
-/**
- * Shows the dashboard available to the authenticated user.
- */
-// Start the session
-session_start();
+require_once "config/auth.php";
 
-// Check whether the user is logged in
-if (!isset($_SESSION["user_id"])) {
-    header("Location: login.php");
-    exit;
-}
+requireLogin();
 
-// Retrieve session information
 $username = $_SESSION["username"];
 $roleId = (int) $_SESSION["role_id"];
 
