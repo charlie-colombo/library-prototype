@@ -37,5 +37,5 @@ and the skeleton of the dashboard with role-based access control.
 
 - `classes/`: PHP classes (User)
 - `config/`: database connection and access-control helpers
-- `css/`, `js/`, `images/`: front-end files
+- `css/`, `js/`, `images/`, `pages/`: front-end files
 - `database/`: SQL export of the database (all tables for Part A and B)
