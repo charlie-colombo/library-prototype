@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Shows the dashboard available to the authenticated user.
  */
