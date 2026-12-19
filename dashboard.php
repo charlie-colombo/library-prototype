@@ -22,7 +22,7 @@ $roleId = (int) $_SESSION["role_id"];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Dashboard | The Open Book</title>
+    <title>Dashboard | Municipal Library</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>

@@ -41,6 +41,7 @@ body {
   padding: 20px 8%;
   background-color: var(--primary-color);
   border-bottom: 4px solid var(--accent-color);
+  box-shadow: 0 8px 24px rgba(40, 54, 24, 0.15);
 }
 
 .navbar a {
@@ -104,6 +105,7 @@ ul {
   padding: 2rem;
   font-family: Arial, sans-serif;
   line-height: 1.6;
+  box-shadow: 0 8px 24px rgba(40, 54, 24, 0.15);
 }
 
 #info a {
@@ -177,17 +179,16 @@ ul {
 }
 
 .footer-wrap {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
+  gap: 2rem;
   max-width: 1000px;
   margin: 0 auto;
 }
 
 .site-footer .logo {
-  flex-shrink: 0;
+  justify-self: start;
   font-size: 1.5rem;
   color: var(--background-color);
 }
@@ -196,14 +197,29 @@ ul {
   color: var(--secondary-color);
 }
 
-.site-footer p {
-  flex: 1;
+.footer-info {
+  min-width: 0;
+  text-align: center;
+}
+
+.footer-info p {
   margin: 0;
+}
+
+.footer-info p + p {
+  margin-top: 0.35rem;
+}
+
+.site-footer p {
+  margin: 0;
+  text-align: center;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  justify-self: end;
+  justify-content: flex-end;
   gap: 0.75rem 1.25rem;
 }
 
@@ -317,6 +333,21 @@ ul {
     display: none;
   }
 
+  .footer-wrap {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .site-footer .logo,
+  .footer-links {
+    justify-self: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+
   .mobile-menu {
     display: block;
     position: relative;
@@ -340,13 +371,23 @@ ul {
     top: 45px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 28px;
     background: var(--primary-color);
-    padding: 20px;
-    min-width: 150px;
+    padding: 24px;
+    min-width: 180px;
     border: 2px solid var(--accent-color);
     border-radius: 8px;
     z-index: 10;
+  }
+
+  .mobile-links a {
+    padding: 0.75rem 1rem;
+  }
+
+  .mobile-links .nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 }
 

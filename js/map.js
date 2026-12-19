@@ -7,4 +7,4 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
 
-L.marker([lat, lng]).addTo(map).bindPopup('The Open Book').openPopup();
+L.marker([lat, lng]).addTo(map).bindPopup('Municipal Library').openPopup();
